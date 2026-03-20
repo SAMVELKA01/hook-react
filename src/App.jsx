@@ -1,53 +1,43 @@
 import { useState } from "react";
-import MovieList from "./components/MovieList";
-import Filter from "./components/Filter";
-import AddMovie from "./components/AddMovie";
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import MovieDetails from "./pages/MovieDetails";
 
 function App() {
   const [movies, setMovies] = useState([
     {
+      id: 1,
       title: "Inception",
       description: "Un film sur les rêves",
       posterURL: "https://m.media-amazon.com/images/I/51v5ZpFyaFL._AC_.jpg",
       rating: 5,
+      trailer: "https://www.youtube.com/embed/YoHD9XEInc0",
     },
     {
+      id: 2,
       title: "Avengers",
       description: "Super héros Marvel",
       posterURL: "https://m.media-amazon.com/images/I/71niXI3lxlL._AC_SY679_.jpg",
       rating: 4,
+      trailer: "https://www.youtube.com/embed/eOrNdBpGMv8",
     },
   ]);
 
-  const [searchTitle, setSearchTitle] = useState("");
-  const [searchRating, setSearchRating] = useState(0);
-
-  // Ajouter un film
   const addMovie = (newMovie) => {
-    setMovies([...movies, newMovie]);
+    setMovies([...movies, { ...newMovie, id: Date.now() }]);
   };
 
-  // Filtrer les films
-  const filteredMovies = movies.filter((movie) => {
-    return (
-      movie.title.toLowerCase().includes(searchTitle.toLowerCase()) &&
-      movie.rating >= searchRating
-    );
-  });
-
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>🎬 Movie App</h1>
-
-      <Filter
-        setSearchTitle={setSearchTitle}
-        setSearchRating={setSearchRating}
+    <Routes>
+      <Route
+        path="/"
+        element={<Home movies={movies} addMovie={addMovie} />}
       />
-
-      <AddMovie addMovie={addMovie} />
-
-      <MovieList movies={filteredMovies} />
-    </div>
+      <Route
+        path="/movie/:id"
+        element={<MovieDetails movies={movies} />}
+      />
+    </Routes>
   );
 }
 
